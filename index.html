@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>College ERP | Global Excellence</title>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; margin: 0; background: #f4f7f6; color: #333; }
+        .nav { background: white; padding: 15px 50px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
+        .hero { 
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%); 
+            color: white; padding: 80px 20px; text-align: center; 
+        }
+        .container { display: flex; justify-content: center; flex-wrap: wrap; gap: 30px; margin-top: -50px; padding: 0 20px; }
+        .card { 
+            background: white; padding: 40px 30px; border-radius: 15px; 
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1); width: 320px; 
+            text-align: center; transition: transform 0.3s ease;
+            border-top: 5px solid #3498db;
+        }
+        .card:hover { transform: translateY(-10px); }
+        .card.staff { border-top-color: #e67e22; }
+        .card.admin { border-top-color: #8e44ad; }
+        
+        .btn { 
+            display: inline-block; padding: 14px 28px; background: #3498db; 
+            color: white; text-decoration: none; border-radius: 8px; 
+            margin-top: 25px; font-weight: bold; font-size: 1rem;
+            transition: opacity 0.2s;
+            border: none;
+            cursor: pointer;
+        }
+        .btn-staff { background: #e67e22; }
+        .btn-admin { background: #8e44ad; }
+        .btn:hover { opacity: 0.9; }
+
+        .system-status { margin-top: 50px; text-align: center; color: #7f8c8d; font-size: 0.9rem; }
+        .dot { height: 10px; width: 10px; background-color: #27ae60; border-radius: 50%; display: inline-block; margin-right: 5px; }
+    </style>
+</head>
+<body>
+    <div class="nav">
+        <div style="font-size: 1.6rem; font-weight: bold; color: #2c3e50;">🎓 Global Excellence ERP</div>
+        <div style="color: #7f8c8d; font-weight: 500;">Academic Year 2025-26</div>
+    </div>
+
+    <div class="hero">
+        <h1>Empowering the Next Generation</h1>
+        <p style="font-size: 1.2rem; opacity: 0.9;">Centralized Management System for Students & Faculty</p>
+    </div>
+
+    <div class="container">
+        <div class="card">
+            <div style="font-size: 3rem; margin-bottom: 15px;">👨‍🎓</div>
+            <h3>Student Portal</h3>
+            <p>Access your academic profile, track attendance, view internal marks, and check fee status.</p>
+            <a href="student_portal/student_login.html" class="btn">Student Login</a>
+        </div>
+
+        <div class="card staff">
+            <div style="font-size: 3rem; margin-bottom: 15px;">👨‍🏫</div>
+            <h3>Staff Portal</h3>
+            <p>Administrative access for professors to manage student records, marks entry, and daily tasks.</p>
+            <a href="staff_portal/index.html" class="btn btn-staff">Staff Login</a>
+        </div>
+
+        <div class="card admin">
+            <div style="font-size: 3rem; margin-bottom: 15px;">🛡️</div>
+            <h3>Admin Portal</h3>
+            <p>Central control panel for managing users, roles, departments, and all system configurations.</p>
+            <a href="admin_portal/index.html" class="btn btn-admin">Admin Login</a>
+        </div>
+    </div>
+
+    <div class="system-status">
+        <span class="dot"></span> System Online | All 8 Microservices Connected
+    </div>
+</body>
+</html>

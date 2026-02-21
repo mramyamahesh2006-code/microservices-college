@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Staff Dashboard | Global Excellence</title>
+    <link rel="stylesheet" href="../student_portal/style.css">
+</head>
+<body style="display: block; padding: 20px;">
+    <div style="max-width: 900px; margin: auto;">
+        <nav style="background: white; padding: 20px; border-radius: 12px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 4px 6px rgba(0,0,0,0.05);">
+            <h2 style="margin:0; color: #2c3e50;">👨‍🏫 Faculty Dashboard</h2>
+            <button onclick="window.location.href='index.html'" style="background: #333;">Logout</button>
+        </nav>
+
+        <div class="card" style="width: 100%; margin-top: 30px; text-align: left;">
+            <h3>Submit Academic Marks</h3>
+            <p style="color: #666;">Enter marks for Service 02 (Academic Records)</p>
+            <hr>
+            <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 15px; margin-top: 20px;">
+                <input type="text" id="student_id" placeholder="Student ID (e.g. STUDENT001)">
+                <input type="text" id="subject_code" placeholder="Subject Code (e.g. PY101)">
+                <input type="number" id="marks" placeholder="Marks (0-100)">
+            </div>
+            <button onclick="sendMarks()" style="background: #e67e22; width: 100%; margin-top: 15px;">Post to Academic Service</button>
+            <p id="status-msg" style="margin-top: 15px; font-weight: bold;"></p>
+        </div>
+    </div>
+
+    <script>
+    // MOCK DATABASE: Stores registered users during this browser session
+    let mockUserDB = {
+        "FAC101": "admin123" // Pre-loaded default user
+    };
+    
+    let generatedOTP = "";
+    let tempUserData = {}; // Temporarily holds reg data until OTP is verified
+
+    function showView(view) {
+        if(view === 'reg') {
+            document.getElementById('login-view').classList.add('hidden');
+            document.getElementById('reg-view').classList.remove('hidden');
+            document.getElementById('reg-form-fields').classList.remove('hidden');
+            document.getElementById('otp-step').classList.add('hidden');
+        } else {
+            document.getElementById('reg-view').classList.add('hidden');
+            document.getElementById('login-view').classList.remove('hidden');
+        }
+    }
+
+    // --- REGISTRATION LOGIC ---
+    function handleOTPStep() {
+        const fname = document.getElementById('fname').value;
+        const email = document.getElementById('email').value;
+        const pass = document.getElementById('pass').value;
+
+        if(!fname || !email || !pass) { 
+            alert("Please complete the registration form first."); 
+            return; 
+        }
+
+        // Store data temporarily (Mocking the "Pending" state in DB)
+        tempUserData = {
+            id: fname.toUpperCase() + "123", // Mock generating a Faculty ID
+            password: pass
+        };
+
+        generatedOTP = Math.floor(100000 + Math.random() * 900000).toString();
+        alert("DEMO MODE: OTP sent to " + email + "\n\nYour 6-Digit Code is: " + generatedOTP);
+
+        document.getElementById('reg-form-fields').classList.add('hidden');
+        document.getElementById('otp-step').classList.remove('hidden');
+    }
+
+    function completeRegistration() {
+        const userEnteredOTP = document.getElementById('otp-val').value;
+
+        if(userEnteredOTP === generatedOTP) {
+            // "Save" to our mock database
+            mockUserDB[tempUserData.id] = tempUserData.password;
+            
+            alert("Registration Complete! Your generated Faculty ID is: " + tempUserData.id);
+            
+            const toast = document.getElementById('notification');
+            toast.style.transform = "translateX(0)";
+            
+            setTimeout(() => {
+                toast.style.transform = "translateX(200%)";
+                showView('login'); 
+            }, 2000);
+        } else {
+            alert("❌ Invalid OTP.");
+        }
+    }
+
+    // --- LOGIN VERIFICATION LOGIC ---
+    function handleLogin() {
+    const userId = document.getElementById('l-user').value;
+    const userPass = document.getElementById('l-pass').value;
+
+    if (mockUserDB[userId] && mockUserDB[userId] === userPass) {
+        alert("Login Successful! Redirecting to Dashboard...");
+        // This ensures it stays within the staff_portal directory
+        window.location.href = "dashboard.html"; 
+    } else {
+        alert("❌ Access Denied: Invalid Faculty ID or Password.");
+    }
+}
+</script>
+</body>
+</html>
